@@ -1,0 +1,21 @@
+digraph ClassDiagram {
+    rankdir=TB;
+    node [shape=record, fontname="Arial"];
+
+    Sale [label="{Sale|{
+        -id: String\l
+        -manager: String\l
+        -region: String\l
+        -amount: double\l
+    }}"];
+
+    SalesAnalyticsService [label="{SalesAnalyticsService|{
+        |+topSales(List, double, int): List\l
+        +maxSale(List): Optional\l
+        +totalsByManager(List): Map\l
+        +averageByRegion(List, String): double\l
+        +salesAboveAverage(List): List\l
+    }}"];
+
+    SalesAnalyticsService -> Sale [label="uses"];
+}
